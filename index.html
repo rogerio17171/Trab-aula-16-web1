@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JQuery</title>
+</head>
+<body>
+    <a href="css.html">Ir para outra página</a>
+
+    <br><br>
+
+    <button id="aumentar"> A+ </button>
+    <button id="diminuir"> A- </button>
+
+    <input type="range" name="range"  id="range" min="0" max="30" value="0">
+    
+    <h1 id="texto"> Teste do JQuery </h1>
+
+    <script>
+        const $aumentar = $("#aumentar")
+        const $diminuir = $("#diminuir")
+        const $range = $("#range")
+        const $texto = $("#texto")
+
+        var $tamanho = 32, $espaco = 0
+        
+        $aumentar.click(()=>{
+            $tamanho+=2
+            if( $tamanho >= 80) {
+                $tamanho = 80
+            }
+            $texto.css("font-size", $tamanho + "px")
+        })
+
+        $diminuir.click(()=>{
+            $tamanho-=2
+            if( $tamanho <= 8){
+                $tamanho = 8
+            }
+            $texto.css("font-size", $tamanho + "px")
+        })
+
+        $range.on("input", ()=>{
+            $texto.css("letter-spacing", $range.val() + "px")
+            console.log( $range.val() )
+        
+        })
+    </script>
+
+</body>
+</html>
